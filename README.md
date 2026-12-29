@@ -1,74 +1,59 @@
-![](https://github.com/daiki-nakajima/bounceball.io/blob/master/src/client/images/logo.png)
+<p align="center">
+  <img src="src/client/images/logo.png" width="380" alt="bounceball.io">
+</p>
 
-bouceball.io is a game sample for beginners. You can create a game with a simple html and js implementation.
+<p align="center">
+  <strong>Keep bouncing. Line up a dive. Take the lead.</strong><br>
+  A real-time multiplayer platform game built with Node.js, Socket.IO and HTML Canvas.
+</p>
 
-## Description
+<p align="center">
+  <img src="docs/gameplay.gif" width="440" alt="Three players bounce between brick platforms. Daiki dives onto Kai and takes the lead.">
+  <br>
+  <a href="docs/gameplay.mp4?raw=true">Download the 6-second clip (MP4, 683 KiB)</a>
+</p>
 
-For many game developers, creating online multiplayer games (like .io game) will be a big dream. However, the know-how of creating online games is hard to find when searching the Internet (many pieces of information are fragmentary or too difficult for beginners.) I wanted to share a working game with everyone. This game implements only the important functions that are the core of online games. There is no need to create a difficult environment or knowledge to create. And above all, it works. I hope this game sample helps the your new online game.
+## Play locally
 
-## Demo
-
-https://bounceballio.herokuapp.com/
-
-## Requirement
-
-Node.js 24 LTS
-
-## Usage
-
-### for development
-
--   Install
+With [Node.js 24 LTS](https://nodejs.org/) installed, run the following commands.
 
 ```sh
 git clone https://github.com/daiki-nakajima/bounceball.io.git
 cd bounceball.io
 npm ci
-npm test
-```
-
--   run
-
-```sh
 npm start
 ```
 
-and access http://localhost:5000/
+Open [localhost:5000](http://localhost:5000/) in two tabs. Pick a different nickname in each and press **Play**. Both players join the same arena. The browser loads jQuery from a CDN, so keep your internet connection on.
 
-### for production(always running)
+## How to play
 
--   install
+Your ball bounces automatically. Every landing adds one point and makes your next bounce a little higher. Dive onto another player to knock them out and gain a fifth of their bounce strength.
 
-In addition to the above installation, install daemon tool into your server for production
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Steer left or right | Hold <kbd>←</kbd> or <kbd>→</kbd> | Drag left or right |
+| Dive to attack | Press <kbd>↓</kbd> | Swipe down |
 
-```sh
-sudo npm install -g forever
-```
+You keep drifting when you release a direction. Steer the other way to brake. If you cross an edge, you reappear on the opposite side.
 
-run
+## How a dive reaches the other players
 
-```sh
-npm run start:prod
-```
+In the clip, Daiki's score jumps from **3 to 83** in one frame. Kai had 403 bounce strength, including the starting 400. Daiki gains one fifth of 403, and the scoreboard shows only whole points.
 
-and access your server
+I built bounceball.io so beginners could trace moments like this through a multiplayer game.
 
-## Contribution
+1. **Input.** [client.js](src/client/js/client.js) maps the down arrow and a downward swipe to the same `back` flag. It sends the movement state over Socket.IO as `change-my-movement`.
+2. **Simulation.** [Game.js](src/server/libs/Game.js) applies the input on the server. At 30 ticks per second, [Ball.js](src/server/libs/Ball.js) updates velocity and position, and [World.js](src/server/libs/World.js) resolves collisions and awards points.
+3. **Sync.** The server sends each active player an `update` with all the balls for the leaderboard, the platforms in that player's view and the active explosions.
+4. **Rendering.** [Screen.js](src/client/js/Screen.js) keeps the local ball centered, draws the sprites on Canvas and ranks players by bounce strength.
 
-```bash
-1. Fork it
-2. Create your feature branch (git checkout -b your-new-feature)
-3. Commit your changes (git commit -am 'Add some feature')
-4. Push to the branch (git push origin your-new-feature)
-5. Create new Pull Request
-```
+## Testing and contributing
 
-## License
+Run `npm test` after `npm ci`. The [integration tests](test/multiplayer.test.js) start a temporary server, check that the game page and Socket.IO client load, then use two clients to verify movement, joining and disconnecting.
 
-This project is licensed under the terms of the MIT license. You can read the full license in `LICENSE.md`https://github.com/tcnksm/tool/blob/master/LICENCE)
+To contribute, fork the repository, make your changes on a new branch and open a pull request with a short description of what you tested.
 
-and follow https://opengameart.org/ for in-game images.
+## Credits and license
 
-## Author
-
-[Daiki Nakajima](https://github.com/daiki-nakajima)
+Created by [Daiki Nakajima](https://github.com/daiki-nakajima). The code is available under the [MIT License](LICENSE). Game art comes from [OpenGameArt.org](https://opengameart.org/) and is subject to the individual artists' licenses.
