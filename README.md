@@ -12,7 +12,7 @@ https://bounceballio.herokuapp.com/
 
 ## Requirement
 
-Node.js v10.15.1
+Node.js 24 LTS
 
 ## Usage
 
@@ -23,7 +23,8 @@ Node.js v10.15.1
 ```sh
 git clone https://github.com/daiki-nakajima/bounceball.io.git
 cd bounceball.io
-npm install
+npm ci
+npm test
 ```
 
 -   run

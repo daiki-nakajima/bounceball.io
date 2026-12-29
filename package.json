@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server/server.js",
     "start:prod": "sudo PORT=80 forever -w start src/server/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -20,7 +20,10 @@
   },
   "homepage": "https://github.com/daiki-nakajima/bounceball.io#readme",
   "dependencies": {
-    "express": "^4.19.2",
-    "socket.io": "^2.2.0"
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
   }
 }

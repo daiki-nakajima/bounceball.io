@@ -56,7 +56,7 @@ module.exports = class Game {
     });
 
     // 周期的処理（1秒間にFRAMERATE回の場合、delayは、1000[ms]/FRAMERATE[回]）
-    setInterval(() => {
+    return setInterval(() => {
       // 経過時間の算出
       const iTimeCurrent = Date.now(); // ミリ秒単位で取得
       const fDeltaTime = (iTimeCurrent - iTimeLast) * 0.001; // 秒に変換
