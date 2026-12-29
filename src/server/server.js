@@ -2,23 +2,27 @@
 
 const express = require('express');
 const http = require('http');
-const socketIO = require('socket.io');
+const { Server } = require('socket.io');
 const Game = require('./libs/Game.js');
 
-// サーバー作成
-const app = express();
-const server = http.Server(app);
-const io = socketIO(server);
+function createGameServer() {
+  const app = express();
+  app.use(express.static(__dirname + '/../client'));
 
-// ゲームの作成と開始
-const game = new Game();
-game.start(io);
+  const server = http.createServer(app);
+  const io = new Server(server);
+  const game = new Game();
+  const gameLoop = game.start(io);
+  server.once('close', () => clearInterval(gameLoop));
 
-// 公開フォルダ（ユーザから見える場所）の指定
-app.use(express.static(__dirname + '/../client'));
+  return { server, io };
+}
 
-// サーバーの起動
-const PORT_NO = process.env.PORT || 5000;
-server.listen(PORT_NO, () => {
-  console.log('Starting server on port %d', PORT_NO);
-});
+if (require.main === module) {
+  const { server } = createGameServer();
+  server.listen(process.env.PORT || 5000, () => {
+    console.log('Starting server on port %d', server.address().port);
+  });
+}
+
+module.exports = createGameServer;
